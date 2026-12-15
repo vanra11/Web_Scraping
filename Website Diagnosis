@@ -1,0 +1,18 @@
+import requests
+from bs4 import BeautifulSoup
+
+url = "your_link_here"
+
+response = requests.get(
+    url,
+    headers={"User-Agent": "Mozilla/5.0"},
+    timeout=20
+)
+
+soup = BeautifulSoup(response.text, "html.parser")
+
+print("Status Code:", response.status_code)
+print("Page Title:", soup.title.get_text() if soup.title else "Missing")
+print("HTML Length:", len(response.text))
+print("Article Elements:", len(soup.select("article")))
+print("Page Text:", soup.get_text(" ", strip=True)[:1000])
